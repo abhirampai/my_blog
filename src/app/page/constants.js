@@ -304,6 +304,18 @@ export const blogs = [
       "Ollama",
       "Vector search"
     ]
+  }, {
+    name: "2026: A Year in Review",
+    summary: "A personal look back at a year of new beginnings, career changes, time with friends and family, and memorable trips from Ooty to Kheerganga and beyond...",
+    publishedDate: "December 22, 2026",
+    slug: "2026_in_review",
+    keywords: [
+      "2026",
+      "Year in Review",
+      "Personal",
+      "Travel",
+      "Career"
+    ]
   }
 ];
 
