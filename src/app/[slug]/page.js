@@ -19,6 +19,11 @@ export async function generateMetadata({ params }) {
     title: blog.name,
     description: blog.summary,
     keywords: blog.keywords,
+    alternates: {
+      types: {
+        "text/markdown": `/${slug}.md`,
+      },
+    },
     openGraph: {
       images: [ogImageUrl],
     },
