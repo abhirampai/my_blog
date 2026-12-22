@@ -44,6 +44,7 @@ Include verified identifiers for AI crawlers and assistants, including at minimu
 - OpenAI: `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`
 - Perplexity: `PerplexityBot`, `Perplexity-User`
 - Anthropic: `ClaudeBot`, `Claude-SearchBot`, `Claude-User`
+- Meta: `Meta-WebIndexer`, `meta-externalagent`, `meta-externalfetcher`
 
 Include other entries classified as AI crawlers, AI search, or AI assistants in the maintained registry at implementation time, with their operator and source documented. Exclude ordinary search-engine agents such as `Googlebot` and `bingbot`, and exclude generic preview/monitoring agents. `Google-Extended` is a robots.txt product token rather than a request User-Agent and must not be used for request matching.
 
@@ -73,6 +74,7 @@ Include other entries classified as AI crawlers, AI search, or AI assistants in 
 - OpenAI crawler identifiers: https://developers.openai.com/api/docs/bots
 - Perplexity crawler identifiers: https://docs.perplexity.ai/guides/bots
 - Anthropic crawler identifiers: https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-internet
+- Meta crawler identifiers: https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/
 - Cloudflare AI bot categories: https://developers.cloudflare.com/ai-crawl-control/reference/bots/
 - Neeto Markdown and `llms.txt` example: https://www.neeto.com/llms.txt
 - Dodo Payments Markdown-serving architecture: https://dodopayments.com/engineering/serving-markdown-ai-agents-edge

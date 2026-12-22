@@ -21,6 +21,7 @@ const requiredAiAgents = [
 
 const otherVerifiedAiAgents = [
   "Google-CloudVertexBot",
+  "Meta-WebIndexer",
   "Bytespider",
   "CCBot",
   "meta-externalagent",
@@ -56,6 +57,7 @@ test("does not classify traditional search, social-preview, or generic bots as A
     "Googlebot/2.1",
     "Mozilla/5.0 (compatible; bingbot/2.0)",
     "Twitterbot/1.0",
+    "facebookexternalhit/1.1",
     "SomeBot/1.0",
     "Mozilla/5.0",
   ]) {

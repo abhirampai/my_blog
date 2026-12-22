@@ -8,6 +8,7 @@ export const AI_CRAWLER_USER_AGENT_TOKENS = [
   "Claude-SearchBot",
   "Claude-User",
   "Google-CloudVertexBot",
+  "Meta-WebIndexer",
   "Bytespider",
   "CCBot",
   "meta-externalagent",
