@@ -9,30 +9,64 @@ import remarkDirective from "remark-directive";
 import { IMAGE_BLUR_DATA_URL } from "./constants";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { createElement, useEffect, useMemo, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  getMarkdownHeadingOffset,
+  getRenderedHeadingLevel,
+} from "@/lib/markdown-heading-levels.mjs";
+
+const markdownHeadingClasses = {
+  2: "text-2xl sm:text-3xl",
+  3: "text-xl sm:text-2xl",
+  4: "text-lg sm:text-xl",
+  5: "text-base sm:text-lg",
+  6: "text-sm sm:text-base",
+};
 
 const Blog = ({ readingTimeText, publishedDate, name, blogContent }) => {
   const [mounted, setMounted] = useState(false);
   const { theme } = useTheme();
+  const headingOffset = useMemo(
+    () => getMarkdownHeadingOffset(blogContent),
+    [blogContent],
+  );
+  const renderMarkdownHeading = (sourceLevel) =>
+    function MarkdownHeading({ children }) {
+      const level = getRenderedHeadingLevel(sourceLevel, headingOffset);
+      return createElement(
+        `h${level}`,
+        {
+          className: `scroll-m-20 font-semibold leading-tight tracking-tight first:mt-0 ${markdownHeadingClasses[level]}`,
+        },
+        children[children.length - 1],
+      );
+    };
 
   useEffect(() => {
     setMounted(true);
   }, []);
   return (
-    <>
-      <div className="flex flex-col space-y-4 items-center">
-        <p className="leading-7 [&:not(:first-child)]:mt-6 text-sm font-thin">
-          {publishedDate}
-        </p>
-        <h2 className="scroll-m-20 text-3xl font-semibold tracking-tight first:mt-0">
+    <article className="w-full">
+      <header className="space-y-4 border-b border-border pb-6">
+        <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
           {name}
-        </h2>
-        <Badge variant="outline">{readingTimeText} read</Badge>
+        </h1>
+        <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+          <time>{publishedDate}</time>
+          <Badge
+            variant="outline"
+            className="rounded-full border-border bg-muted/50 font-medium text-muted-foreground"
+          >
+            {readingTimeText} read
+          </Badge>
+        </div>
+      </header>
+      <div className="mx-auto w-full max-w-[70ch] pt-8">
         {mounted ? (
-          <div className="pb-4 w-full" data-color-mode={theme}>
+          <div className="article-prose pb-8" data-color-mode={theme}>
             <MarkdownPreview
-              className="!font-mono"
+              className="article-markdown"
               style={{ backgroundColor: "transparent" }}
               source={blogContent}
               rehypePlugins={[
@@ -70,27 +104,12 @@ const Blog = ({ readingTimeText, publishedDate, name, blogContent }) => {
                 remarkDirective,
               ]}
               components={{
-                h1: ({ children }) => {
-                  return (
-                    <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight first:mt-0">
-                      {children[children.length - 1]}
-                    </h1>
-                  )
-                },
-                h2: ({ children }) => {
-                  return (
-                    <h2 className="scroll-m-20 text-2xl font-semibold tracking-tight first:mt-0">
-                      {children[children.length - 1]}
-                    </h2>
-                  );
-                },
-                h3: ({ children }) => {
-                  return (
-                    <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight first:mt-0">
-                      {children[children.length - 1]}
-                    </h3>
-                  );
-                },
+                h1: renderMarkdownHeading(1),
+                h2: renderMarkdownHeading(2),
+                h3: renderMarkdownHeading(3),
+                h4: renderMarkdownHeading(4),
+                h5: renderMarkdownHeading(5),
+                h6: renderMarkdownHeading(6),
                 a: ({ children, href }) => {
                   return (
                     <Link
@@ -105,19 +124,19 @@ const Blog = ({ readingTimeText, publishedDate, name, blogContent }) => {
                 },
                 img: ({ src, alt, title }) => {
                   return (
-                    <span className="flex flex-col items-center p-2 space-y-2 shadow-sm rounded-md dark:bg-[#161b22] bg-gray-100">
+                    <span className="my-8 flex flex-col items-center space-y-3 rounded-xl border border-border bg-muted/40 p-3 shadow-sm sm:p-4">
                       <Image
                         src={src}
                         alt={alt}
                         title={title}
                         width={500}
                         height={250}
-                        className="w-full h-full rounded-md"
+                        className="h-auto w-full rounded-lg"
                         placeholder="blur"
                         blurDataURL={IMAGE_BLUR_DATA_URL}
                         loading="lazy"
                       />
-                      <span className="text-center text-sm text-black dark:text-white">
+                      <span className="text-center text-sm text-muted-foreground">
                         {title}
                       </span>
                     </span>
@@ -127,16 +146,16 @@ const Blog = ({ readingTimeText, publishedDate, name, blogContent }) => {
             />
           </div>
         ) : (
-          <>
-            <Skeleton className="w-full h-4" />
-            <Skeleton className="w-full h-4" />
-            <Skeleton className="w-full h-[250px]" />
-            <Skeleton className="w-full h-4" />
-            <Skeleton className="w-full h-4" />
-          </>
+          <div className="space-y-5 pb-8">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-11/12" />
+            <Skeleton className="h-56 w-full rounded-xl" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-10/12" />
+          </div>
         )}
       </div>
-    </>
+    </article>
   );
 };
 

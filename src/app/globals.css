@@ -3,16 +3,21 @@
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .pattern-grid {
-    background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(to right, currentColor 1px, transparent 1px);
-    background-size: 40px 40px;
+  background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(to right, currentColor 1px, transparent 1px);
+  background-size: 40px 40px;
 }
+
 .pattern-grid-lg {
-    background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(to right, currentColor 1px, transparent 1px);
-    background-size: 80px 80px;
+  background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(to right, currentColor 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.blog-preview-text {
+  overflow-wrap: anywhere;
 }
 
 @layer base {
@@ -69,14 +74,14 @@ body {
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
   }
-  
+
   ul {
-      @apply list-disc;
-    }
-  
-    ol {
-      @apply list-decimal;
-    }
+    @apply list-disc;
+  }
+
+  ol {
+    @apply list-decimal;
+  }
 }
 
 @layer base {
@@ -86,6 +91,84 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.article-prose .wmde-markdown {
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.article-prose[data-color-mode="light"] .wmde-markdown {
+  --color-prettylights-syntax-comment: #56616b;
+}
+
+.article-prose .wmde-markdown h1,
+.article-prose .wmde-markdown h2,
+.article-prose .wmde-markdown h3,
+.article-prose .wmde-markdown h4 {
+  color: hsl(var(--foreground));
+  font-family: inherit;
+  line-height: 1.25;
+}
+
+.article-prose .wmde-markdown h1 {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-prose .wmde-markdown h2 {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-prose .wmde-markdown p {
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+
+.article-prose .wmde-markdown ul,
+.article-prose .wmde-markdown ol {
+  margin-bottom: 1.25rem;
+}
+
+.article-prose .wmde-markdown a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.article-prose .wmde-markdown :not(pre) > code {
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.375rem;
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
+  font-size: 0.875em;
+  padding: 0.15em 0.4em;
+}
+
+.article-prose .wmde-markdown pre {
+  overflow-x: auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background-color: hsl(var(--muted));
+  margin: 1.5rem 0;
+  padding: 1rem;
+}
+
+.article-prose .wmde-markdown pre code {
+  background-color: transparent;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  padding: 0;
+}
+
+.article-prose .wmde-markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 [data-theme='dark'] {

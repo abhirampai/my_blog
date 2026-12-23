@@ -18,7 +18,7 @@ const Navbar = () => {
     <>
       <Button
         variant="secondary"
-        className="flex items-center justify-between w-1/2 md:w-48 bg-muted"
+        className="flex w-32 shrink-0 items-center justify-between bg-muted min-[360px]:w-36 sm:w-44 md:w-48"
         onClick={() => setOpenDialog(true)}
       >
         Search blogs...
@@ -29,8 +29,8 @@ const Navbar = () => {
         </p>
       </Button>
       <SearchBar open={openDialog} setOpen={setOpenDialog} />
-      <div className="flex items-center text-white lg:text-inherit">
-        <Button variant="ghost" asChild>
+      <div className="flex shrink-0 items-center gap-0 text-white sm:gap-1 lg:text-inherit">
+        <Button variant="ghost" className="h-10 w-10 shrink-0 p-0" asChild>
           <Link
             href="https://github.com/abhirampai"
             target="_blank"
@@ -40,7 +40,7 @@ const Navbar = () => {
             <span className="sr-only">Github</span>
           </Link>
         </Button>
-        <Button variant="ghost" asChild>
+        <Button variant="ghost" className="h-10 w-10 shrink-0 p-0" asChild>
           <Link
             href="https://x.com/pai_abhiram"
             target="_blank"
@@ -50,7 +50,7 @@ const Navbar = () => {
             <span className="sr-only">Twitter</span>
           </Link>
         </Button>
-        <Button variant="ghost" asChild>
+        <Button variant="ghost" className="h-10 w-10 shrink-0 p-0" asChild>
           <Link
             href="https://linkedin.com/in/abhirampai"
             target="_blank"

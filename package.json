@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test src/lib/ai-markdown.test.mjs",
+    "test": "node --test src/lib/*.test.mjs",
     "test:integration": "node --test tests/markdown-serving.integration.test.mjs"
   },
   "dependencies": {
