@@ -18,13 +18,14 @@ export const ThemeToggle = () => {
   }, [setTheme]);
 
   if (!mounted) {
-    return <Skeleton className="w-6 h-6 rounded-md" />;
+    return <Skeleton className="h-10 w-10 rounded-md" />;
   }
 
   return theme === "dark" ? (
     <Button
       onClick={() => setTheme("light")}
       variant="ghost"
+      className="h-10 w-10 shrink-0 p-0"
       aria-label="Dark mode"
     >
       <MoonIcon />
@@ -33,6 +34,7 @@ export const ThemeToggle = () => {
     <Button
       onClick={() => setTheme("dark")}
       variant="ghost"
+      className="h-10 w-10 shrink-0 p-0"
       aria-label="Light mode"
     >
       <SunIcon />

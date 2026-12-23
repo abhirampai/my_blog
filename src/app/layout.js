@@ -40,21 +40,21 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="font-mono">
+      <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <nav className="sticky top-0 flex items-center py-4 px-6 w-full justify-between bg-gray-900 lg:bg-transparent z-10">
+          <nav className="sticky top-0 z-20 flex w-full items-center justify-between border-b border-white/10 bg-slate-950 px-4 py-3 text-white shadow-sm backdrop-blur sm:px-6 lg:border-border/70 lg:bg-background/90 lg:text-foreground lg:shadow-none">
             <Navbar />
           </nav>
-          <div className="w-4/5 md:w-1/2 mx-auto flex flex-col [&:not(:first-child)]:space-y-6 pb-5">
+          <main className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 pb-14 pt-8 sm:px-6">
             <Header />
-            <Separator className="my-4 mx-auto dark:bg-white" />
+            <Separator className="w-full" />
             {children}
-          </div>
+          </main>
           <SpeedInsights />
           <Analytics />
         </ThemeProvider>

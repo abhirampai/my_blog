@@ -11,6 +11,60 @@ const expectedMarkdown = await readFile(
 
 const pageUrl = `${baseUrl}/${slug}`;
 
+test("home page introduces the blog's topics", async () => {
+  const response = await fetchPage("/");
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(
+    html,
+    /Notes on software engineering, AI, and building systems from scratch\./
+  );
+});
+
+test("home page has one primary heading", async () => {
+  const response = await fetchPage("/");
+  const html = await response.text();
+
+  assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
+  assert.match(html, /<h1[^>]*>Latest writing<\/h1>/);
+});
+
+test("article page has one primary heading", async () => {
+  const response = await fetchPage(`/${slug}`);
+  const html = await response.text();
+
+  assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
+  assert.match(html, /<h1[^>]*>How ChatGPT helped me to build a Ruby gem<\/h1>/);
+});
+
+test("mobile navigation controls fit the 320px layout", async () => {
+  const response = await fetchPage("/");
+  const html = await response.text();
+  const navigation = html.match(/<nav\b[\s\S]*?<\/nav>/)?.[0] ?? "";
+
+  assert.match(navigation, /w-32 shrink-0/);
+  assert.ok(
+    (navigation.match(/w-10/g) ?? []).length >= 4,
+    "social and theme controls should use compact fixed-width buttons",
+  );
+});
+
+test("homepage previews allow long tokens to wrap", async () => {
+  const response = await fetchPage("/");
+  const html = await response.text();
+  const stylesheetPath = html.match(
+    /<link rel="stylesheet" href="([^"]+\.css)"/,
+  )?.[1];
+
+  assert.ok(html.includes("blog-preview-text"));
+  assert.ok(stylesheetPath, "homepage stylesheet should be present");
+
+  const stylesheetResponse = await fetch(new URL(stylesheetPath, baseUrl));
+  const stylesheet = await stylesheetResponse.text();
+  assert.match(stylesheet, /\.blog-preview-text\{[^}]*overflow-wrap:anywhere/);
+});
+
 async function fetchPage(path = `/${slug}`, headers = {}) {
   return fetch(new URL(path, baseUrl), { headers });
 }
